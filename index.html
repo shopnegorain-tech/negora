@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEGO.RA — Shopping that feels playable.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F7F5F2;
+  --bg2:#FFFFFF;
+  --bg3:#F0EDE8;
+  --border:#E7E2DA;
+  --border2:#D4CEC5;
+  --text:#1F1F1F;
+  --text2:#6B6660;
+  --text3:#A8A29E;
+  --orange:#FF6B35;
+  --orange-l:#FFF0EB;
+  --orange-m:#FFD5C2;
+  --green:#A3E635;
+  --green-d:#3D6B0A;
+  --green-l:#F0FAD8;
+  --serif:'DM Serif Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(247,245,242,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 1.5rem;}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{font-family:var(--serif);font-size:22px;color:var(--text);text-decoration:none;letter-spacing:0.01em;}
+.logo em{color:var(--orange);font-style:normal;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.live-pill{display:flex;align-items:center;gap:6px;background:var(--orange);color:#fff;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:20px;cursor:pointer;text-decoration:none;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+.nav-link{font-size:13px;color:var(--text2);cursor:pointer;background:transparent;border:none;font-family:var(--sans);text-decoration:none;}
+.nav-link:hover{color:var(--text);}
+
+/* ── TICKER ── */
+.ticker{background:var(--text);overflow:hidden;padding:9px 0;border-bottom:0.5px solid #333;}
+.ticker-track{display:flex;gap:64px;animation:slide 22s linear infinite;white-space:nowrap;}
+.tick{font-size:11px;color:#888;letter-spacing:0.04em;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tick-dot{width:4px;height:4px;border-radius:50%;background:var(--orange);}
+.tick-dot.g{background:var(--green);}
+@keyframes slide{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── WRAPPER ── */
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem;}
+
+/* ── HERO ── */
+.hero{padding:6rem 0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:2.5rem;padding:3.5rem 0 2.5rem;}}
+.hero-left{}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:1.25rem;}
+.hero-h1{font-family:var(--serif);font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--text);margin-bottom:1.5rem;}
+.hero-h1 em{color:var(--orange);font-style:italic;}
+.hero-body{font-size:16px;color:var(--text2);line-height:1.75;margin-bottom:2.25rem;max-width:420px;}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-primary{background:var(--text);color:#F7F5F2;border:none;border-radius:10px;padding:14px 28px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-block;transition:background 0.15s,transform 0.1s;}
+.btn-primary:hover{background:#333;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--text);border:0.5px solid var(--border2);border-radius:10px;padding:14px 24px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-block;transition:border-color 0.15s;}
+.btn-outline:hover{border-color:var(--text);}
+
+/* ── NEXT SESSION CARD ── */
+.session-card{background:var(--text);border-radius:20px;padding:2rem;position:relative;overflow:hidden;}
+.session-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--orange);border-radius:50%;opacity:0.07;}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+.sc-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#666;}
+.sc-badge{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);background:rgba(255,107,53,0.15);padding:4px 12px;border-radius:20px;}
+.sc-name{font-family:var(--serif);font-size:26px;color:#F7F5F2;margin-bottom:0.4rem;}
+.sc-desc{font-size:13px;color:#888;line-height:1.55;margin-bottom:1.5rem;}
+.countdown{display:flex;align-items:flex-end;gap:10px;margin-bottom:1.5rem;}
+.cd-unit{text-align:center;}
+.cd-n{font-family:var(--serif);font-size:36px;color:#F7F5F2;line-height:1;font-variant-numeric:tabular-nums;}
+.cd-l{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-top:3px;}
+.cd-sep{font-size:30px;color:#444;padding-bottom:6px;}
+.notify-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:background 0.15s;}
+.notify-btn:hover{background:#FF8550;}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;margin:3rem 0;}
+.stat{padding:1.75rem;text-align:center;border-right:0.5px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-val{font-family:var(--serif);font-size:36px;color:var(--text);margin-bottom:4px;}
+.stat-val em{color:var(--orange);font-style:normal;}
+.stat-lbl{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:480px){.stats{grid-template-columns:1fr;}.stat{border-right:none;border-bottom:0.5px solid var(--border);}.stat:last-child{border-bottom:none;}}
+
+.divider{height:0.5px;background:var(--border);}
+
+/* ── PRODUCTS ── */
+.products{padding:4rem 0;}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap;}
+.sec-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.sec-title{font-family:var(--serif);font-size:32px;color:var(--text);}
+.sec-note{font-size:13px;color:var(--text3);}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:1.5rem;}
+.p-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.15s,box-shadow 0.2s;}
+.p-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.07);}
+.p-card.selected{border-color:var(--orange);box-shadow:0 0 0 1.5px var(--orange),0 8px 30px rgba(255,107,53,0.12);}
+.p-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.p-chip{position:absolute;top:10px;left:10px;font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
+.chip-easy{color:#3D6B0A;background:var(--green-l);}
+.chip-hot{color:#C94010;background:var(--orange-l);}
+.chip-rare{color:#5B3DB0;background:#F3EFFE;}
+.chip-demand{color:#8A5C00;background:#FFF6E0;}
+.p-body{padding:12px 14px 14px;}
+.p-cat{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.p-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px;line-height:1.35;}
+.p-mrp{font-size:13px;color:var(--text3);text-decoration:line-through;}
+.p-lock{font-size:11px;color:var(--text3);margin-top:5px;display:flex;align-items:center;gap:4px;}
+
+/* ── LOCKED BANNER ── */
+.locked-banner{background:var(--orange-l);border:0.5px solid var(--orange-m);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:14px;margin-top:0.5rem;}
+.lb-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.lb-txt{font-size:14px;color:var(--text2);line-height:1.6;}
+.lb-txt strong{color:var(--text);display:block;margin-bottom:2px;}
+
+/* ── BARGAIN ENGINE ── */
+.engine{background:var(--bg2);border:0.5px solid var(--border);border-radius:20px;overflow:hidden;margin-top:1.25rem;display:none;}
+.engine.open{display:block;}
+.engine-bar{background:var(--orange);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;}
+.eb-live{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:6px;}
+.eb-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 0.8s infinite;}
+.eb-name{font-size:13px;font-weight:500;color:#fff;}
+.eb-timer{font-size:12px;color:rgba(255,255,255,0.75);font-variant-numeric:tabular-nums;}
+.engine-body{padding:1.5rem;}
+.sel-product{display:flex;gap:14px;align-items:center;padding-bottom:1.25rem;border-bottom:0.5px solid var(--border);margin-bottom:1.25rem;}
+.sel-thumb{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.sel-name{font-size:15px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.sel-mrp{font-size:12px;color:var(--text3);text-decoration:line-through;}
+.sel-chip{display:inline-block;margin-top:5px;font-size:9px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
+.social-proof{background:var(--bg3);border:0.5px solid var(--border);border-radius:8px;padding:9px 13px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;}
+.sp-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;animation:blink 1.2s infinite;}
+.offer-lbl{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.offer-row{display:flex;gap:8px;margin-bottom:10px;}
+.inp-wrap{position:relative;flex:1;}
+.inp-sym{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text2);pointer-events:none;}
+.offer-inp{width:100%;background:var(--bg);border:0.5px solid var(--border2);border-radius:10px;padding:13px 13px 13px 32px;font-size:18px;font-weight:500;color:var(--text);outline:none;font-family:var(--sans);transition:border-color 0.2s,box-shadow 0.2s;}
+.offer-inp:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,53,0.1);}
+.offer-inp:disabled{background:var(--bg3);color:var(--text3);}
+.submit-btn{background:var(--text);color:#F7F5F2;border:none;border-radius:10px;padding:13px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:background 0.15s;}
+.submit-btn:hover:not(:disabled){background:#333;}
+.submit-btn:disabled{background:var(--bg3);color:var(--text3);cursor:not-allowed;}
+/* tension */
+.tension{margin-bottom:10px;display:none;}
+.tension.show{display:block;}
+.tension-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.tension-fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB830);border-radius:2px;}
+/* results */
+.result{border-radius:12px;padding:16px 18px;margin-bottom:10px;display:none;flex-direction:column;align-items:center;text-align:center;gap:6px;}
+.result.show{display:flex;}
+.r-icon{font-size:30px;animation:pop 0.35s cubic-bezier(0.175,0.885,0.32,1.4);}
+@keyframes pop{0%{transform:scale(0.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.r-head{font-family:var(--serif);font-size:18px;}
+.r-sub{font-size:13px;line-height:1.55;opacity:0.85;}
+.r-share{font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-top:4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+.r-accept{background:var(--green-l);border:0.5px solid #C5E87A;}
+.r-accept .r-head,.r-accept .r-share{color:var(--green-d);}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(163,230,53,0.25);}50%{box-shadow:0 0 24px 4px rgba(163,230,53,0.2);}}
+.r-accept{animation:glow 2s ease-in-out infinite;}
+.r-close{background:#FFF8EE;border:0.5px solid #FFD980;}
+.r-close .r-head{color:#7A4D00;}
+.r-reject{background:#FEF0F0;border:0.5px solid #F5C0C0;}
+.r-reject .r-head{color:#8B1A1A;}
+/* pips */
+.pips{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.pip-lbl{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-right:4px;}
+.pip{width:32px;height:3px;border-radius:2px;background:var(--border);transition:background 0.3s;}
+.pip.used{background:#E04040;}
+.pip.won{background:var(--green);}
+.pip.off{opacity:0.25;}
+/* share card */
+.share-card{background:var(--text);border-radius:14px;padding:1.5rem;margin-top:1rem;text-align:center;display:none;}
+.share-card.show{display:block;}
+.share-label{font-size:12px;color:#888;margin-bottom:6px;}
+.share-amount{font-family:var(--serif);font-size:36px;color:#F7F5F2;margin-bottom:4px;}
+.share-amount em{color:var(--green);font-style:normal;}
+.share-product{font-size:12px;color:#666;margin-bottom:1.25rem;}
+.share-btn{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans);}
+.sim-wrap{text-align:center;margin-top:1.5rem;}
+.sim-btn{background:transparent;border:0.5px solid var(--border2);border-radius:20px;padding:9px 22px;font-size:12px;color:var(--text2);cursor:pointer;font-family:var(--sans);letter-spacing:0.03em;transition:border-color 0.15s,color 0.15s;}
+.sim-btn:hover{border-color:var(--text2);color:var(--text);}
+
+/* ── HOW IT WORKS ── */
+.how{padding:4rem 0;}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;}
+@media(max-width:600px){.how-grid{grid-template-columns:1fr;}}
+.how-card{background:var(--bg2);padding:2rem 1.75rem;}
+.hw-num{font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--orange);margin-bottom:1rem;}
+.hw-title{font-family:var(--serif);font-size:20px;color:var(--text);margin-bottom:0.6rem;}
+.hw-desc{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* ── SCHEDULE ── */
+.schedule{padding:4rem 0;}
+.sched-list{display:flex;flex-direction:column;gap:10px;}
+.sched-item{background:var(--bg2);border:0.5px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.si-day{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.si-name{font-size:15px;font-weight:500;color:var(--text);}
+.si-time{font-size:12px;color:var(--text2);margin-top:2px;}
+.si-badge{font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:5px 12px;border-radius:20px;flex-shrink:0;}
+.badge-tonight{color:var(--orange);background:var(--orange-l);}
+.badge-soon{color:var(--text3);background:var(--bg3);}
+
+/* ── CREDITS ── */
+.credits{padding:4rem 0;}
+.credits-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+@media(max-width:720px){.credits-grid{grid-template-columns:1fr;}}
+.credits-left{}
+.credits-total{background:var(--orange-l);border:0.5px solid var(--orange-m);border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+.ct-lbl{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.ct-val{font-family:var(--serif);font-size:42px;color:var(--text);margin-bottom:4px;}
+.ct-val em{color:var(--orange);font-style:normal;}
+.ct-sub{font-size:13px;color:var(--text2);line-height:1.55;}
+.credits-note{font-size:13px;color:var(--text2);line-height:1.65;font-style:italic;}
+.prog-steps{display:flex;flex-direction:column;gap:0;}
+.prog-step{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border);position:relative;}
+.prog-step:last-child{border-bottom:none;}
+.ps-line{position:absolute;left:13px;top:42px;bottom:-14px;width:1px;background:var(--border);}
+.prog-step:last-child .ps-line{display:none;}
+.ps-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;position:relative;z-index:1;}
+.pc1{background:var(--orange-l);color:var(--orange);border:0.5px solid var(--orange-m);}
+.pc2{background:#FFF8ED;color:#C47800;border:0.5px solid #FFD980;}
+.pc3{background:#FFFAE0;color:#8A7000;border:0.5px solid #FFE940;}
+.pc4{background:var(--green-l);color:var(--green-d);border:0.5px solid #C5E87A;}
+.pc5{background:var(--green-l);color:var(--green-d);border:0.5px solid var(--green);}
+.ps-body{flex:1;}
+.ps-order{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:2px;}
+.ps-name{font-size:13px;font-weight:500;color:var(--text);}
+.ps-note{font-size:11px;color:var(--text2);margin-top:2px;}
+.ps-credit{font-family:var(--serif);font-size:18px;color:var(--text);white-space:nowrap;}
+.ps-credit em{color:var(--orange);font-style:normal;}
+.ps-credit.big em{color:var(--green-d);}
+
+/* ── RULES ── */
+.rules{padding:4rem 0;}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.rule-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:14px;padding:1.25rem;}
+.rule-icon{font-size:20px;margin-bottom:10px;}
+.rule-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.rule-desc{font-size:12px;color:var(--text2);line-height:1.55;}
+
+/* ── WAITLIST ── */
+.waitlist{padding:4rem 0;}
+.wl-box{background:var(--text);border-radius:24px;padding:3.5rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.wl-box::before{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;background:var(--orange);border-radius:50%;opacity:0.07;}
+.wl-box::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;background:var(--green);border-radius:50%;opacity:0.04;}
+.wl-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;}
+.wl-title{font-family:var(--serif);font-size:clamp(28px,4vw,42px);color:#F7F5F2;margin-bottom:0.75rem;position:relative;z-index:1;}
+.wl-title em{color:var(--orange);font-style:italic;}
+.wl-sub{font-size:14px;color:#888;line-height:1.65;margin-bottom:2rem;max-width:420px;margin-left:auto;margin-right:auto;position:relative;z-index:1;}
+.spots-wrap{margin-bottom:2rem;max-width:380px;margin-left:auto;margin-right:auto;}
+.spots-labels{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:8px;}
+.spots-labels span{color:var(--orange);font-weight:600;}
+.spots-bar{height:4px;background:#2A2A2A;border-radius:2px;overflow:hidden;}
+.spots-fill{height:100%;width:68%;background:linear-gradient(90deg,var(--orange),#FFB830);border-radius:2px;transition:width 1s ease;}
+.wl-form{display:flex;gap:8px;max-width:380px;margin:0 auto 12px;position:relative;z-index:1;}
+.wl-inp{flex:1;background:#1A1A1A;border:0.5px solid #2A2A2A;border-radius:10px;padding:13px 16px;font-size:14px;color:#F7F5F2;outline:none;font-family:var(--sans);transition:border-color 0.2s;}
+.wl-inp:focus{border-color:var(--orange);}
+.wl-inp::placeholder{color:#555;}
+.wl-btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:13px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:background 0.15s;}
+.wl-btn:hover{background:#FF8550;}
+.wl-note{font-size:11px;color:#555;position:relative;z-index:1;}
+
+/* ── FOOTER ── */
+footer{border-top:0.5px solid var(--border);padding:2rem 0;}
+.footer-inner{max-width:1080px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.footer-logo{font-family:var(--serif);font-size:18px;color:var(--text);}
+.footer-logo em{color:var(--orange);font-style:normal;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-size:11px;color:var(--text3);}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span class="tick"><span class="tick-dot g"></span>Someone from Hyderabad unlocked a deal 2 min ago</span>
+    <span class="tick"><span class="tick-dot"></span>14 active bargain attempts right now</span>
+    <span class="tick"><span class="tick-dot g"></span>Rare unlock — only 3 left in stock</span>
+    <span class="tick"><span class="tick-dot"></span>Flash flexibility window — next 18 min</span>
+    <span class="tick"><span class="tick-dot g"></span>₹89 saved on last accepted deal</span>
+    <span class="tick"><span class="tick-dot"></span>340 founding members and counting</span>
+    <span class="tick"><span class="tick-dot g"></span>Someone from Hyderabad unlocked a deal 2 min ago</span>
+    <span class="tick"><span class="tick-dot"></span>14 active bargain attempts right now</span>
+    <span class="tick"><span class="tick-dot g"></span>Rare unlock — only 3 left in stock</span>
+    <span class="tick"><span class="tick-dot"></span>Flash flexibility window — next 18 min</span>
+    <span class="tick"><span class="tick-dot g"></span>₹89 saved on last accepted deal</span>
+    <span class="tick"><span class="tick-dot"></span>340 founding members and counting</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">NEGO<em>.</em>RA</a>
+    <div class="nav-right">
+      <a href="#waitlist" class="nav-link">Waitlist</a>
+      <a href="#products" class="live-pill"><span class="live-dot"></span>LIVE 8PM</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-left fade-up">
+      <div class="hero-eyebrow">Event commerce · Hyderabad · India</div>
+      <h1 class="hero-h1">Shopping that<br>feels <em>playable.</em></h1>
+      <p class="hero-body">Negora is not a store. It's a live deal experience. Browse anytime. Bargain only during LIVE sessions — and win your own price.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">See tonight's drop →</a>
+        <a href="#waitlist" class="btn-outline">Join waitlist</a>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.15s;">
+      <div class="session-card">
+        <div class="sc-top">
+          <div class="sc-label">Next session</div>
+          <div class="sc-badge">Tonight</div>
+        </div>
+        <div class="sc-name">Friday Night DROP ⚡</div>
+        <div class="sc-desc">12 products. 60 minutes. Bargain window opens at 8PM sharp — and closes at 9PM. No exceptions.</div>
+        <div class="countdown">
+          <div class="cd-unit"><div class="cd-n" id="cd-h">04</div><div class="cd-l">hrs</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-n" id="cd-m">23</div><div class="cd-l">min</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-n" id="cd-s">41</div><div class="cd-l">sec</div></div>
+        </div>
+        <button class="notify-btn" id="notify-btn" onclick="notifyMe()">🔔 Notify me when LIVE opens</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats fade-up">
+    <div class="stat"><div class="stat-val">3<em>x</em></div><div class="stat-lbl">More engagement vs fixed price</div></div>
+    <div class="stat"><div class="stat-val"><em>₹</em>0</div><div class="stat-lbl">Hidden fees. Ever.</div></div>
+    <div class="stat"><div class="stat-val">100<em>%</em></div><div class="stat-lbl">Real MRP. Always.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<div class="wrap">
+  <section class="products" id="products">
+    <div class="sec-top fade-up">
+      <div>
+        <div class="sec-eyebrow">Tonight's drop</div>
+        <div class="sec-title">Browse now. Bargain at 8PM.</div>
+      </div>
+      <div class="sec-note">12 products · Session opens in <span id="session-countdown">4h 23m</span></div>
+    </div>
+
+    <div class="product-grid fade-up">
+      <div class="p-card" onclick="pick(0)" id="pc0">
+        <div class="p-img" style="background:#FFF5F0;"><div class="p-chip chip-easy">Easy Bargain</div>👕</div>
+        <div class="p-body"><div class="p-cat">Men's wear</div><div class="p-name">Cotton Kurta — Charcoal</div><div class="p-mrp">Listed ₹459</div><div class="p-lock">🔒 Opens 8PM</div></div>
+      </div>
+      <div class="p-card" onclick="pick(1)" id="pc1">
+        <div class="p-img" style="background:#F0F5FF;"><div class="p-chip chip-hot">🔥 Hot Deal</div>🎧</div>
+        <div class="p-body"><div class="p-cat">Audio</div><div class="p-name">Wireless Earbuds — Midnight</div><div class="p-mrp">Listed ₹899</div><div class="p-lock">🔒 Opens 8PM</div></div>
+      </div>
+      <div class="p-card" onclick="pick(2)" id="pc2">
+        <div class="p-img" style="background:#F3F0FF;"><div class="p-chip chip-rare">✦ Rare Unlock</div>🌿</div>
+        <div class="p-body"><div class="p-cat">Home</div><div class="p-name">Brass Planter — Matte</div><div class="p-mrp">Listed ₹699</div><div class="p-lock">🔒 2 attempts only</div></div>
+      </div>
+      <div class="p-card" onclick="pick(3)" id="pc3">
+        <div class="p-img" style="background:#FFF8F0;"><div class="p-chip chip-demand">⚡ High Demand</div>👜</div>
+        <div class="p-body"><div class="p-cat">Accessories</div><div class="p-name">Canvas Tote — Terracotta</div><div class="p-mrp">Listed ₹549</div><div class="p-lock">🔒 Opens 8PM</div></div>
+      </div>
+    </div>
+
+    <!-- LOCKED STATE -->
+    <div class="locked-banner" id="locked-banner">
+      <div class="lb-icon">🔒</div>
+      <div class="lb-txt"><strong>Bargaining opens at 8PM tonight.</strong> Browse and wishlist products now. Come back when the LIVE window opens — and bring your best offer. You get limited attempts, so think before you bargain.</div>
+    </div>
+
+    <!-- BARGAIN ENGINE -->
+    <div class="engine" id="engine">
+      <div class="engine-bar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="eb-live"><span class="eb-dot"></span>LIVE NOW</div>
+          <div class="eb-name">Friday Night DROP ⚡</div>
+        </div>
+        <div class="eb-timer" id="eng-timer">59:41 left</div>
+      </div>
+      <div class="engine-body">
+        <div class="sel-product" id="sel-product" style="display:none;">
+          <div class="sel-thumb" id="sel-thumb">👕</div>
+          <div>
+            <div class="sel-name" id="sel-name">—</div>
+            <div class="sel-mrp" id="sel-mrp">—</div>
+            <span class="sel-chip" id="sel-chip"></span>
+          </div>
+        </div>
+        <div class="social-proof" id="sp-bar" style="display:none;">
+          <span class="sp-dot"></span><span id="sp-txt">22 bargaining right now</span>
+        </div>
+        <div class="offer-lbl">Your offer</div>
+        <div class="offer-row">
+          <div class="inp-wrap">
+            <span class="inp-sym">₹</span>
+            <input class="offer-inp" type="number" id="offer-inp" placeholder="Enter your price" disabled/>
+          </div>
+          <button class="submit-btn" id="submit-btn" onclick="doOffer()" disabled>Bargain</button>
+        </div>
+        <div class="tension" id="tension"><div class="tension-bar"><div class="tension-fill" id="tfill"></div></div></div>
+        <div class="result" id="result">
+          <div class="r-icon" id="r-icon">🤔</div>
+          <div class="r-head" id="r-head"></div>
+          <div class="r-sub" id="r-sub"></div>
+          <div class="r-share" id="r-share" style="display:none;" onclick="showShare()">Share your win →</div>
+        </div>
+        <div class="pips">
+          <span class="pip-lbl">Attempts</span>
+          <div class="pip" id="pip1"></div>
+          <div class="pip" id="pip2"></div>
+          <div class="pip" id="pip3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE CARD -->
+    <div class="share-card" id="share-card">
+      <div class="share-label">You unlocked</div>
+      <div class="share-amount">₹<em id="share-val">0</em></div>
+      <div class="share-product" id="share-prod"></div>
+      <button class="share-btn" onclick="copyShare()">📸 Copy & share</button>
+    </div>
+
+    <!-- DEMO TOGGLE -->
+    <div class="sim-wrap">
+      <button class="sim-btn" id="sim-btn" onclick="toggleLive()">▶ Simulate LIVE session opening</button>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<div class="wrap">
+  <section class="how fade-up">
+    <div class="sec-top">
+      <div>
+        <div class="sec-eyebrow">How it works</div>
+        <div class="sec-title">Three moves. One win.</div>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="hw-num">01 — Browse</div>
+        <div class="hw-title">Explore anytime</div>
+        <div class="hw-desc">See products, wishlist your favourites, share with friends. Bargaining is locked until a LIVE session opens.</div>
+      </div>
+      <div class="how-card">
+        <div class="hw-num">02 — Show up</div>
+        <div class="hw-title">Feel the anticipation</div>
+        <div class="hw-desc">Sessions open at specific times. Get notified. Come ready with your offer — the window closes on time, every time.</div>
+      </div>
+      <div class="how-card">
+        <div class="hw-num">03 — Bargain</div>
+        <div class="hw-title">Win your price</div>
+        <div class="hw-desc">Limited attempts. The system is alive — not static. Accepted? Price is locked for you. Pay prepaid and it's yours.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SCHEDULE -->
+<div class="wrap">
+  <section class="schedule fade-up">
+    <div class="sec-top">
+      <div>
+        <div class="sec-eyebrow">Session schedule</div>
+        <div class="sec-title">When to show up.</div>
+      </div>
+    </div>
+    <div class="sched-list">
+      <div class="sched-item">
+        <div><div class="si-day">Every Friday</div><div class="si-name">Friday Night DROP ⚡</div><div class="si-time">8:00 PM — 9:00 PM · 12 products</div></div>
+        <div class="si-badge badge-tonight">Tonight</div>
+      </div>
+      <div class="sched-item">
+        <div><div class="si-day">Saturday + Sunday</div><div class="si-name">Weekend Unlock 🌅</div><div class="si-time">12:00 PM — 1:00 PM · 10 products</div></div>
+        <div class="si-badge badge-soon">This weekend</div>
+      </div>
+      <div class="sched-item">
+        <div><div class="si-day">Every Wednesday</div><div class="si-name">Late Night Round 🌙</div><div class="si-time">10:30 PM — 11:15 PM · 8 products</div></div>
+        <div class="si-badge badge-soon">Next week</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- CREDITS -->
+<div class="wrap">
+  <section class="credits fade-up">
+    <div class="sec-top">
+      <div>
+        <div class="sec-eyebrow">Founding member offer</div>
+        <div class="sec-title">₹500 in Bargain Credits.</div>
+      </div>
+      <div class="sec-note">160 spots remaining</div>
+    </div>
+    <div class="credits-grid">
+      <div class="credits-left">
+        <div class="credits-total">
+          <div class="ct-lbl">Total NEGO Credits</div>
+          <div class="ct-val"><em>₹500</em></div>
+          <div class="ct-sub">Not coupons. Not promo codes. Platform-native credits usable across LIVE sessions, normal purchases, and deal unlocks. Distributed across your first 5 orders.</div>
+        </div>
+        <p class="credits-note">"I still have credits" psychology brings you back. Each unlock gives you a reason to return — and every visit gets more rewarding than the last.</p>
+      </div>
+      <div>
+        <div class="prog-steps">
+          <div class="prog-step"><div class="ps-line"></div><div class="ps-circle pc1">1</div><div class="ps-body"><div class="ps-order">First order</div><div class="ps-name">Welcome unlock</div><div class="ps-note">Auto-applied at checkout</div></div><div class="ps-credit"><em>₹50</em></div></div>
+          <div class="prog-step"><div class="ps-line"></div><div class="ps-circle pc2">2</div><div class="ps-body"><div class="ps-order">Second order</div><div class="ps-name">Getting warmer</div><div class="ps-note">After Order 1 delivered</div></div><div class="ps-credit"><em>₹75</em></div></div>
+          <div class="prog-step"><div class="ps-line"></div><div class="ps-circle pc3">3</div><div class="ps-body"><div class="ps-order">Third order</div><div class="ps-name">NEGO Loyal</div><div class="ps-note">+ Bonus bargain attempt 🎁</div></div><div class="ps-credit"><em>₹100</em></div></div>
+          <div class="prog-step"><div class="ps-line"></div><div class="ps-circle pc4">4</div><div class="ps-body"><div class="ps-order">Fourth order</div><div class="ps-name">Deal Hunter</div><div class="ps-note">+ Early LIVE access 🎁</div></div><div class="ps-credit big"><em>₹125</em></div></div>
+          <div class="prog-step"><div class="ps-line"></div><div class="ps-circle pc5">5</div><div class="ps-body"><div class="ps-order">Fifth order</div><div class="ps-name">Founding Member ✦</div><div class="ps-note">+ Permanent badge</div></div><div class="ps-credit big"><em>₹150</em></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- RULES -->
+<div class="wrap">
+  <section class="rules fade-up">
+    <div class="sec-top">
+      <div>
+        <div class="sec-eyebrow">Our promise</div>
+        <div class="sec-title">Honest by design.</div>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card"><div class="rule-icon">🚫</div><div class="rule-title">No fake MRP inflation</div><div class="rule-desc">Listed prices are real MRP. We never inflate to manufacture a fake discount.</div></div>
+      <div class="rule-card"><div class="rule-icon">🔒</div><div class="rule-title">Price locks instantly</div><div class="rule-desc">Accepted offer = your final price. No hidden charges at checkout. Ever.</div></div>
+      <div class="rule-card"><div class="rule-icon">💳</div><div class="rule-title">Prepaid only</div><div class="rule-desc">Bargain orders require upfront payment. No COD. Keeps everything clean.</div></div>
+      <div class="rule-card"><div class="rule-icon">🛡️</div><div class="rule-title">Genuine defects covered</div><div class="rule-desc">Real defects are returnable. Unboxing video required. No abuse.</div></div>
+      <div class="rule-card"><div class="rule-icon">⏰</div><div class="rule-title">No fake urgency</div><div class="rule-desc">No countdown timers that reset. No "only 2 left!" that never changes.</div></div>
+      <div class="rule-card"><div class="rule-icon">🎯</div><div class="rule-title">Limited attempts</div><div class="rule-desc">2–3 attempts per product per session. Makes bargaining feel meaningful.</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- WAITLIST -->
+<div class="wrap">
+  <section class="waitlist" id="waitlist">
+    <div class="wl-box">
+      <div class="wl-eyebrow">Early access · Hyderabad · First 500 only</div>
+      <h2 class="wl-title">Be a founding member.<br>Get <em>₹500</em> in credits.</h2>
+      <p class="wl-sub">Join the waitlist. We'll WhatsApp you before we go live — with your ₹500 in Bargain Credits already activated across your first 5 orders.</p>
+      <div class="spots-wrap">
+        <div class="spots-labels"><span id="spot-count">340 / 500 spots filled</span><span>160 remaining</span></div>
+        <div class="spots-bar"><div class="spots-fill" id="spots-fill"></div></div>
+      </div>
+      <div class="wl-form">
+        <input class="wl-inp" type="tel" id="wl-inp" placeholder="Your WhatsApp number" maxlength="10"/>
+        <button class="wl-btn" onclick="joinList()">Claim spot →</button>
+      </div>
+      <div class="wl-note" id="wl-note">No spam. Only your launch notification + ₹500 credits activated.</div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">NEGO<em>.</em>RA</div>
+    <div class="footer-links">
+      <a href="#">How it works</a>
+      <a href="#">Sessions</a>
+      <a href="#waitlist">Waitlist</a>
+    </div>
+    <div class="footer-copy">Hyderabad, India · 2025</div>
+  </div>
+</footer>
+
+<script>
+// ── PRODUCTS DATA
+const PRODS=[
+  {e:'👕',bg:'#FFF5F0',name:'Cotton Kurta — Charcoal',mrp:459,floor:380,maxA:3,chip:'Easy Bargain',cc:'chip-easy',sp:'22 people bargaining right now',msgs:['Getting warmer — try ₹15 more','SO CLOSE. One last push.']},
+  {e:'🎧',bg:'#F0F5FF',name:'Wireless Earbuds — Midnight',mrp:899,floor:768,maxA:3,chip:'🔥 Hot Deal',cc:'chip-hot',sp:'High demand — 41 attempts this session',msgs:['Demand is high. Seller holding firm.','You\'re close. Make it count.']},
+  {e:'🌿',bg:'#F3F0FF',name:'Brass Planter — Matte',mrp:699,floor:622,maxA:2,chip:'✦ Rare Unlock',cc:'chip-rare',sp:'Only 3 left — 2 people eyeing this',msgs:['Rare items resist low offers. Go closer to MRP.']},
+  {e:'👜',bg:'#FFF8F0',name:'Canvas Tote — Terracotta',mrp:549,floor:452,maxA:3,chip:'⚡ High Demand',cc:'chip-demand',sp:'Flash window active — system is looser now',msgs:['Very close — try ₹10 more','Last attempt. You\'re right there.']}
+];
+let isLive=false,cur=null,attempts=0,won=false,wonAmt=0;
+let cdSecs=4*3600+23*60+41,sessionSecs=59*60+41;
+
+// ── COUNTDOWN
+setInterval(()=>{
+  if(!isLive&&cdSecs>0){
+    cdSecs--;
+    const h=Math.floor(cdSecs/3600),m=Math.floor((cdSecs%3600)/60),s=cdSecs%60;
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+    const tot=Math.floor(cdSecs/60);
+    document.getElementById('session-countdown')&&(document.getElementById('session-countdown').textContent=`${Math.floor(tot/60)}h ${tot%60}m`);
+  }
+  if(isLive&&sessionSecs>0){
+    sessionSecs--;
+    const m=Math.floor(sessionSecs/60),s=sessionSecs%60;
+    document.getElementById('eng-timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} left`;
+  }
+},1000);
+
+// ── LIVE TOGGLE (demo)
+function toggleLive(){
+  isLive=!isLive;
+  document.getElementById('locked-banner').style.display=isLive?'none':'flex';
+  document.getElementById('engine').className=isLive?'engine open':'engine';
+  document.getElementById('sim-btn').textContent=isLive?'⏹ End LIVE session (demo)':'▶ Simulate LIVE session opening';
+  if(isLive&&cur!==null)activateEngine(cur);
+}
+
+// ── PICK PRODUCT
+function pick(i){
+  document.querySelectorAll('.p-card').forEach((c,j)=>c.classList.toggle('selected',j===i));
+  cur=i;
+  if(isLive)activateEngine(i);
+  else document.getElementById('engine').scrollIntoView&&document.getElementById('locked-banner').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── ACTIVATE ENGINE
+function activateEngine(i){
+  const p=PRODS[i];
+  attempts=0;won=false;
+  document.getElementById('sel-product').style.display='flex';
+  document.getElementById('sel-thumb').textContent=p.e;
+  document.getElementById('sel-thumb').style.background=p.bg;
+  document.getElementById('sel-name').textContent=p.name;
+  document.getElementById('sel-mrp').textContent='Listed ₹'+p.mrp;
+  const chip=document.getElementById('sel-chip');
+  chip.className='sel-chip '+p.cc;chip.textContent=p.chip;
+  document.getElementById('sp-txt').textContent=p.sp;
+  document.getElementById('sp-bar').style.display='flex';
+  document.getElementById('offer-inp').disabled=false;
+  document.getElementById('offer-inp').value='';
+  document.getElementById('offer-inp').placeholder='Your offer for this product';
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('submit-btn').textContent='Bargain';
+  document.getElementById('result').className='result';
+  document.getElementById('share-card').className='share-card';
+  resetPips(p.maxA);
+  document.getElementById('engine').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetPips(max){
+  for(let i=1;i<=3;i++){const p=document.getElementById('pip'+i);p.className='pip'+(i>max?' off':'');}
+}
+
+// ── SUBMIT OFFER
+function doOffer(){
+  if(!isLive||cur===null||won)return;
+  const val=parseInt(document.getElementById('offer-inp').value);
+  if(!val||val<50){flash();return;}
+  document.getElementById('submit-btn').disabled=true;
+  document.getElementById('offer-inp').disabled=true;
+  const ten=document.getElementById('tension'),tf=document.getElementById('tfill');
+  ten.className='tension show';tf.style.width='0';
+  let w=0;const dur=1300+Math.random()*700,step=100/(dur/28);
+  const t=setInterval(()=>{w=Math.min(w+step*(0.8+Math.random()*0.5),99);tf.style.width=w+'%';if(w>=99){clearInterval(t);reveal(val);}},28);
+}
+
+function reveal(val){
+  const p=PRODS[cur],floor=p.floor+Math.floor(Math.random()*18);
+  attempts++;
+  const pip=document.getElementById('pip'+attempts);
+  document.getElementById('tension').className='tension';
+  document.getElementById('tfill').style.width='0';
+  const rb=document.getElementById('result');
+
+  if(val>=floor){
+    won=true;wonAmt=val;
+    if(pip)pip.classList.add('won');
+    rb.className='result r-accept show';
+    document.getElementById('r-icon').textContent='🔥';
+    document.getElementById('r-head').textContent='LOCKED IN AT ₹'+val;
+    document.getElementById('r-sub').textContent='Your deal is locked. Pay now — this price is yours and only yours.';
+    document.getElementById('r-share').style.display='block';
+    document.getElementById('submit-btn').textContent='Pay to claim →';
+    document.getElementById('submit-btn').style.background='var(--green-d)';
+    document.getElementById('submit-btn').style.color='#fff';
+    document.getElementById('submit-btn').disabled=false;
+    document.getElementById('share-val').textContent=val;
+    document.getElementById('share-prod').textContent=p.name;
+  } else {
+    if(pip)pip.classList.add('used');
+    const ratio=val/floor;
+    if(attempts>=p.maxA){
+      rb.className='result r-reject show';
+      document.getElementById('r-icon').textContent='😤';
+      document.getElementById('r-head').textContent='Out of attempts';
+      document.getElementById('r-sub').textContent='You used all attempts this session. The system resets next DROP.';
+      document.getElementById('submit-btn').disabled=true;
+      document.getElementById('submit-btn').textContent='No attempts left';
+    } else if(ratio>=0.96){
+      rb.className='result r-close show';
+      document.getElementById('r-icon').textContent='👀';
+      document.getElementById('r-head').textContent='SO CLOSE — try a little more';
+      document.getElementById('r-sub').textContent=p.msgs[attempts-1]||'You are right at the edge.';
+      reopen();
+    } else {
+      rb.className='result r-reject show';
+      document.getElementById('r-icon').textContent='❌';
+      document.getElementById('r-head').textContent='Not this time.';
+      document.getElementById('r-sub').textContent=p.msgs[attempts-1]||'Seller held firm. '+(p.maxA-attempts)+' attempt(s) remaining.';
+      reopen();
+    }
+  }
+}
+
+function reopen(){
+  document.getElementById('offer-inp').disabled=false;
+  document.getElementById('offer-inp').value='';
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('submit-btn').textContent='Try again';
+}
+
+function flash(){
+  const inp=document.getElementById('offer-inp');
+  inp.style.borderColor='#E04040';inp.style.boxShadow='0 0 0 3px rgba(224,64,64,0.1)';
+  setTimeout(()=>{inp.style.borderColor='';inp.style.boxShadow='';},800);
+}
+
+function showShare(){
+  document.getElementById('share-card').className='share-card show';
+  document.getElementById('share-card').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function copyShare(){
+  const p=PRODS[cur];
+  navigator.clipboard.writeText('I just unlocked '+p.name+' for ₹'+wonAmt+' on NEGO.RA 🔥 negora.in').catch(()=>{});
+  const btn=document.querySelector('.share-btn');
+  btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='📸 Copy & share',2000);
+}
+
+// ── NOTIFY
+function notifyMe(){
+  const b=document.getElementById('notify-btn');
+  b.textContent='✓ You\'ll get a WhatsApp when LIVE opens';
+  b.style.background='var(--green-d)';
+}
+
+// ── WAITLIST
+let spotCount=340;
+function joinList(){
+  const inp=document.getElementById('wl-inp');
+  if(inp.value.trim().length<10){inp.style.borderColor='#E04040';return;}
+  inp.style.borderColor='';inp.disabled=true;inp.value='';inp.placeholder='You\'re in ✓';
+  document.querySelector('.wl-btn').textContent='Claimed ✓';
+  document.querySelector('.wl-btn').style.background='var(--green-d)';
+  document.getElementById('wl-note').textContent='We\'ll WhatsApp you on launch day with your ₹500 in Bargain Credits activated.';
+  spotCount++;
+  document.getElementById('spot-count').textContent=spotCount+' / 500 spots filled';
+  document.getElementById('spots-fill').style.width=((spotCount/500)*100)+'%';
+}
+
+// ── SCROLL ANIMATIONS
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
